@@ -15,7 +15,7 @@ Full-stack developer with commercial experience since 2023. I specialise in Next
 
 ## Technical Skills
 
-**Frontend** — TypeScript, JavaScript, React 19, Next.js 16 (App Router, Server Components, Server Actions, SSR/SSG/ISR, streaming), Vite, TanStack Query, Zustand, Redux Toolkit, React Hook Form + Zod, next-intl, Leaflet, NextAuth, MUI / MUI X, Headless UI, Tailwind CSS, SASS, list virtualisation, PWA / Service Workers, responsive layout, WCAG 2.1 AA / EN 301 549
+**Frontend** — TypeScript, JavaScript, React, Next.js (App Router, Server Components, Server Actions, SSR/SSG/ISR, streaming), Vite, TanStack Query, Zustand, Redux Toolkit, React Hook Form + Zod, next-intl, Leaflet, NextAuth, MUI / MUI X, Headless UI, Tailwind CSS, SASS, list virtualisation, PWA / Service Workers, responsive layout, WCAG 2.1 AA / EN 301 549
 
 **Backend** — Node.js, Express, NestJS, PHP/Laravel, REST API, WebSocket, authentication and sessions, Stripe
 
@@ -37,6 +37,7 @@ Full-stack developer with commercial experience since 2023. I specialise in Next
 
 - Full development cycle for web applications: from architecture and UI to backend, deployment and maintenance.
 - Development of commercial projects on Next.js + TypeScript, working with SSR and server-side logic.
+- Development of backend services with NestJS.
 - Integration of REST APIs, third-party services and payment systems.
 - Production environment setup: Linux, Nginx, Docker, Cloudflare, SSL.
 - Building CI/CD pipelines: automated build, linting and type checks on every pull request, deployment to staging and production with rollback support.
@@ -47,7 +48,7 @@ Full-stack developer with commercial experience since 2023. I specialise in Next
 ## Key Projects
 
 **Ternopil Travel** — multilingual tourism portal for the Ternopil region
-`Next.js 16 (App Router, SSR/streaming) · React 19 (React Compiler) · TypeScript · Tailwind CSS v4 · Leaflet · NextAuth v5 · TanStack Query`
+`Next.js (App Router, SSR/streaming) · React (React Compiler) · TypeScript · Tailwind CSS · Leaflet · NextAuth · TanStack Query`
 Built solo from scratch: ~80k lines of TypeScript, 57 routes, 130 commits. Public side — locations, tours, routes, guides, events, blog, reviews, global search; CMS — CRUD for 20 entities with a role-based access model (denials take precedence over grants) and a media library.
 
 - Localisation in three languages (uk/en/pl) with next-intl, static generation per locale and middleware-based routing.
@@ -66,8 +67,26 @@ Multi-region localisation with phone validation for several countries, OTP authe
 - Handling state across server and client: cookie vs. localStorage in Server Components, lazy tab initialisation to avoid repeated requests.
 - End-to-end UTM parameter propagation and browser cache control via HTTP headers at the Nginx level.
 
+**Beauty Label** — headless e-commerce and booking site for a beauty studio
+`Next.js (App Router) · React · TypeScript · TanStack Query · React Hook Form + Zod · Tailwind CSS`
+Built solo: ~12k lines of code, 218 modules, feature-sliced architecture layered as app / screens / components / services.
+
+- Two independent order flows: a guest product cart with cookie sessions, debounced quantity updates and checkout, and a separate service-booking cart; validation with react-hook-form + zod.
+- Hybrid data layer: Server Components with ISR for static content, TanStack Query for interactive flows, and tag-based cache revalidation via Server Actions to keep stock data fresh after checkout.
+- Typed generic HTTP client with centralised endpoint config, automatic JSON/FormData handling and ISR caching defaults.
+- Load-time optimisation: dynamic imports for below-the-fold sections, React Compiler auto-memoization, and a resilient `next/image` wrapper with fallback handling for broken CDN URLs.
+
+**MyCleverCPA** — corporate website for a tax and accounting firm (New York)
+`Blade · Tailwind CSS · Alpine.js · vanilla JS · Vite · Docker`
+Frontend development in a team of four. Laravel-based site with a CMS and a public REST API; my scope was the public front end. 55 commits, ~8.6k lines of code, Git-flow with code review via Pull Requests.
+
+- Public side (10+ page types) built on Blade components, with repeated UI extracted into a reusable component library.
+- Responsive sliders written from scratch in vanilla JS (auto-scroll, mobile pagination, hover navigation) with no third-party libraries.
+- Load optimisation: slide preloading, WebP and incremental image processing with Sharp — smaller media payloads and improved LCP.
+- Responsive layout across all screen sizes, including an ultrawide breakpoint.
+
 **Internal CRM / admin systems (NDA)** — corporate management panels for internal use
-`React 19 · TypeScript · Vite · TanStack Query · Zustand (immer + persist) · React Hook Form · React Router · MUI X · Headless UI · react-virtualized · Axios · Tailwind CSS · PWA`
+`React · TypeScript · Vite · TanStack Query · Zustand (immer + persist) · React Hook Form · React Router · MUI X · Headless UI · react-virtualized · Axios · Tailwind CSS · PWA`
 Large SPAs with a modular feature-sliced architecture: fully typed API contracts, server state on TanStack Query with invalidation and optimistic updates, client state on Zustand with filters synced to the URL. Token authentication with axios interceptors and centralised error handling, role-based access at the router level, virtualised tables with batch operations, multi-build configuration for several white-label versions from a single codebase, PWA with an auto-update service worker. Product details under NDA.
 
 **Bank Store / Account Offer Module** — module for working with banking products
